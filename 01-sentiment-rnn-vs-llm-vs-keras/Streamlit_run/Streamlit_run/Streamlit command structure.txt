@@ -1,0 +1,12 @@
+1. Open a terminal in the folder that contains EnhancedRNNSentimentAnalysis.py
+
+2. Install the required packages (first time only):
+   python -m pip install streamlit numpy tqdm
+
+3. Start the app:
+   python -m streamlit run EnhancedRNNSentimentAnalysis.py
+
+4. If the browser does not open by itself, go to:
+   http://localhost:8501
+
+5. Press Ctrl+C in the terminal to stop the app.
