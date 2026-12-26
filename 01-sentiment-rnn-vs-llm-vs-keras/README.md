@@ -1,4 +1,4 @@
-# TD1: Sentiment Analysis and Text Classification
+# 1: Sentiment Analysis and Text Classification
 
 This lab compares three ways to classify text: a recurrent neural network (RNN) written from scratch in NumPy, a small pre-trained language model (Qwen2-0.5B), and a TensorFlow Keras classifier. It includes a Streamlit app for trying the RNN in a browser and a completed notebook covering all four parts of the lab.
 
