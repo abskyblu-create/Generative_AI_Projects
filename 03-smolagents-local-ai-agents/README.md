@@ -12,7 +12,7 @@ This project builds AI agents that answer questions by writing and running short
 | --- | --- | --- | --- |
 | Single agent | [single_agent_ollama.py](single_agent_ollama.py) | [Video](Alfred_single_agent.mp4), [HTML](single_agent.html) | Working |
 | Multi-agent team | [multi_agent_ollama.py](multi_agent_ollama.py) | [Video](Alfred_multi_agent.mp4), [HTML](multi_agent.html) | Working |
-| Alfred, with a time-zone tool | [app_ollama.py](app_ollama.py) | [Screenshots](#alfred-with-a-time-zone-tool) | Unreliable: its web search returned nothing in testing |
+| Alfred, with a time-zone tool | [app_ollama.py](app_ollama.py) | [Description](#alfred-with-a-time-zone-tool) | Unreliable: its web search returned nothing in testing |
 | Social media agent with Helium | [Notebook](socialMediaAgent_automatingWebTasksWithHelium.ipynb) | None | **Not completed** |
 
 Download the HTML files to view them in a browser; GitHub shows only their source. The videos have no sound.
@@ -68,11 +68,7 @@ flowchart LR
 
 ## Alfred, with a time-zone tool
 
-Alfred has a custom tool, `get_current_time_in_timezone`, and `WebSearchTool`. In the run shown below, the search failed three times. Alfred then used the model's own knowledge for the capital and the custom tool for the time.
-
-![Alfred's chat page showing step 4 and the final answer](screenshot_1_chat_page.png)
-
-![Terminal showing three failed searches, then the successful time-zone call](screenshot_2_terminal_steps.png)
+Alfred has a custom tool, `get_current_time_in_timezone`, and `WebSearchTool`. In the recorded run, the search failed three times. Alfred then used the model's own knowledge for the capital and the custom tool for the time.
 
 ## Run the agents
 
@@ -138,8 +134,6 @@ A check of the code against `smolagents` 1.26.2 and Selenium 4.55.0 found proble
 ├── Alfred_multi_agent.mp4               Video of the team (7 min 28 s)
 ├── single_agent.html                    Recorded run: code, steps and output
 ├── multi_agent.html                     Recorded run: code, steps and output
-├── screenshot_1_chat_page.png           Alfred's chat page
-├── screenshot_2_terminal_steps.png      Alfred's steps in the terminal
 ├── certificate_unit1_agents_course.png  Hugging Face course certificate
 └── socialMediaAgent_automatingWebTasksWithHelium.ipynb   Not completed, reference only
 ```
