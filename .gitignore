@@ -14,3 +14,23 @@ venv/
 aclImdb/
 *.safetensors
 *.gguf
+
+# Secrets and certificates
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Trained weights and Gradio runtime files
+*.pth
+*.pt
+.gradio/
+
+# Copyrighted training corpus (supply your own copy)
+harry-potter-7.txt
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
