@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>TD1_Completed_Lab</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Sentiment analysis and text classification</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7517,8 +7517,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="TD1-%E2%80%94-Sentiment-analysis-and-text-classification">TD1 — Sentiment analysis and text classification<a class="anchor-link" href="#TD1-%E2%80%94-Sentiment-analysis-and-text-classification">¶</a></h1><p>This notebook follows the four parts of the lab. Parts I and II compare a NumPy RNN with the pre-trained Qwen2-0.5B model. Part III trains a Keras classifier on IMDb. Part IV adds a neutral class to the two sentiment models and adapts Keras to classify Stack Overflow questions.</p>
-<h2 id="Setup">Setup<a class="anchor-link" href="#Setup">¶</a></h2><p>Use a Python Jupyter kernel with NumPy, pandas, scikit-learn, Matplotlib, PyTorch, Transformers and TensorFlow installed. The first run downloads the IMDb and Stack Overflow archives and Qwen2-0.5B. The notebook reuses the local temporary data cache created for this lab when available. On other machines it caches downloads under <em>.cache/td1-lab</em> in the user directory. Set <strong>TD1_DATA_DIR</strong> to reuse another dataset cache or <strong>TD1_QWEN_MODEL</strong> to point to an existing copy of Qwen2-0.5B. Run the notebook from top to bottom.</p>
+<h1 id="Sentiment-analysis-and-text-classification">Sentiment analysis and text classification<a class="anchor-link" href="#Sentiment-analysis-and-text-classification">¶</a></h1><p>This notebook follows the four parts of the project. Parts I and II compare a NumPy RNN with the pre-trained Qwen2-0.5B model. Part III trains a Keras classifier on IMDb. Part IV adds a neutral class to the two sentiment models and adapts Keras to classify Stack Overflow questions.</p>
+<h2 id="Setup">Setup<a class="anchor-link" href="#Setup">¶</a></h2><p>Use a Python Jupyter kernel with NumPy, pandas, scikit-learn, Matplotlib, PyTorch, Transformers and TensorFlow installed. The first run downloads the IMDb and Stack Overflow archives and Qwen2-0.5B. The notebook reuses the local temporary data cache created for this project when available. On other machines it caches downloads under <em>.cache/sentiment-project</em> in the user directory. Set <strong>SENTIMENT_DATA_DIR</strong> to reuse another dataset cache or <strong>SENTIMENT_QWEN_MODEL</strong> to point to an existing copy of Qwen2-0.5B. Run the notebook from top to bottom.</p>
 <p>The RNN and Qwen experiments use fixed, balanced IMDb subsets so the comparison can run on a CPU. The Keras experiments use the full labeled splits. The held-out examples used for scoring stay separate from training, validation, and the prompt examples.</p>
 </div>
 </div>
@@ -7551,9 +7551,9 @@ a.anchor-link {
 <span class="n">SENTIMENT_LABELS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"negative"</span><span class="p">,</span> <span class="s2">"positive"</span><span class="p">)</span>
 <span class="n">THREE_SENTIMENTS</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">SENTIMENT_LABELS</span><span class="p">,</span> <span class="s2">"neutral"</span><span class="p">)</span>
 <span class="n">STACK_TAGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"csharp"</span><span class="p">,</span> <span class="s2">"java"</span><span class="p">,</span> <span class="s2">"javascript"</span><span class="p">,</span> <span class="s2">"python"</span><span class="p">)</span>
-<span class="n">local_lab_cache</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">gettempdir</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"td1-lab-data"</span>
-<span class="n">default_cache</span> <span class="o">=</span> <span class="n">local_lab_cache</span> <span class="k">if</span> <span class="n">local_lab_cache</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="k">else</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".cache"</span> <span class="o">/</span> <span class="s2">"td1-lab"</span>
-<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"TD1_DATA_DIR"</span><span class="p">,</span> <span class="n">default_cache</span><span class="p">))</span>
+<span class="n">local_cache</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">gettempdir</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"sentiment-project-data"</span>
+<span class="n">default_cache</span> <span class="o">=</span> <span class="n">local_cache</span> <span class="k">if</span> <span class="n">local_cache</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="k">else</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".cache"</span> <span class="o">/</span> <span class="s2">"sentiment-project"</span>
+<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SENTIMENT_DATA_DIR"</span><span class="p">,</span> <span class="n">default_cache</span><span class="p">))</span>
 <span class="n">DATA_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">IMDB_URL</span> <span class="o">=</span> <span class="s2">"https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz"</span>
@@ -8048,7 +8048,7 @@ weighted avg       0.73      0.64      0.60        80
 
 <span class="n">cached_qwen</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">"Qwen2-0.5B"</span>
 <span class="n">default_qwen</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cached_qwen</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">cached_qwen</span> <span class="o">/</span> <span class="s2">"model.safetensors"</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"Qwen/Qwen2-0.5B"</span>
-<span class="n">qwen_source</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"TD1_QWEN_MODEL"</span><span class="p">,</span> <span class="n">default_qwen</span><span class="p">)</span>
+<span class="n">qwen_source</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SENTIMENT_QWEN_MODEL"</span><span class="p">,</span> <span class="n">default_qwen</span><span class="p">)</span>
 <span class="n">qwen_device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">qwen_device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"cpu"</span><span class="p">:</span>
     <span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">))</span>
@@ -8501,7 +8501,7 @@ Test accuracy 85.02%, loss 0.3445
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Part-IV-A-%E2%80%94-Add-neutral-sentiment-to-the-RNN-and-Qwen">Part IV-A — Add neutral sentiment to the RNN and Qwen<a class="anchor-link" href="#Part-IV-A-%E2%80%94-Add-neutral-sentiment-to-the-RNN-and-Qwen">¶</a></h2><p>Here <strong>neutral</strong> means a factual movie-related statement with no clear praise or criticism. IMDb supplies positive and negative labels. The neutral examples below were written for this lab and separated into fixed training and test lists. Qwen receives an additional neutral demonstration that is outside both lists.</p>
+<h2 id="Part-IV-A-%E2%80%94-Add-neutral-sentiment-to-the-RNN-and-Qwen">Part IV-A — Add neutral sentiment to the RNN and Qwen<a class="anchor-link" href="#Part-IV-A-%E2%80%94-Add-neutral-sentiment-to-the-RNN-and-Qwen">¶</a></h2><p>Here <strong>neutral</strong> means a factual movie-related statement with no clear praise or criticism. IMDb supplies positive and negative labels. The neutral examples below were written for this project and separated into fixed training and test lists. Qwen receives an additional neutral demonstration that is outside both lists.</p>
 <p>The RNN learns three output scores. We resample the neutral training examples to balance the label counts. Qwen's prompt and candidate scoring now include three labels. Both models are evaluated on the same 54 examples. The neutral set is small and written in a factual style, which may make comparison easier than on natural, ambiguous reviews.</p>
 </div>
 </div>
@@ -9502,7 +9502,7 @@ weighted avg       0.88      0.88      0.87        80
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Where-mistakes-matter-in-Part-IV">Where mistakes matter in Part IV<a class="anchor-link" href="#Where-mistakes-matter-in-Part-IV">¶</a></h3><p>The three-sentiment chart shows how often each model finds negative, positive and neutral examples on the same 54-item test. The 18 neutral examples were written for this lab. The Stack Overflow chart uses 8,000 held-out questions and shows recall for each of its four programming tags. Look at the weakest label in each chart before choosing a model for a use case where missing that label has a cost.</p>
+<h3 id="Where-mistakes-matter-in-Part-IV">Where mistakes matter in Part IV<a class="anchor-link" href="#Where-mistakes-matter-in-Part-IV">¶</a></h3><p>The three-sentiment chart shows how often each model finds negative, positive and neutral examples on the same 54-item test. The 18 neutral examples were written for this project. The Stack Overflow chart uses 8,000 held-out questions and shows recall for each of its four programming tags. Look at the weakest label in each chart before choosing a model for a use case where missing that label has a cost.</p>
 </div>
 </div>
 </div>
@@ -9952,7 +9952,7 @@ Binary Keras on the full IMDb test split: 85.02% over 25,000 reviews.
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Lab sources include <strong>TD1_instruction.pdf</strong>, <strong>RNN_Practical_Session.ipynb</strong>, and <strong>Google_text_classification.ipynb</strong>. The IMDb and Stack Overflow data URLs and the Qwen2-0.5B model ID are those specified in the starter notebooks.</p>
+<p>Project sources include the project instructions, <strong>RNN_Practical_Session.ipynb</strong>, and <strong>Google_text_classification.ipynb</strong>. The IMDb and Stack Overflow data URLs and the Qwen2-0.5B model ID are those specified in the starter notebooks.</p>
 </div>
 </div>
 </div>

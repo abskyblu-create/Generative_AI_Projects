@@ -1,6 +1,6 @@
 # 1: Sentiment Analysis and Text Classification
 
-This lab compares three ways to classify text: a recurrent neural network (RNN) written from scratch in NumPy, a small pre-trained language model (Qwen2-0.5B), and a TensorFlow Keras classifier. It includes a Streamlit app for trying the RNN in a browser and a completed notebook covering all four parts.
+This project compares three ways to classify text: a recurrent neural network (RNN) written from scratch in NumPy, a small pre-trained language model (Qwen2-0.5B), and a TensorFlow Keras classifier. It includes a Streamlit app for trying the RNN in a browser and a completed notebook covering all four parts.
 
 | I want to... | Go to |
 | --- | --- |
@@ -32,7 +32,7 @@ This lab compares three ways to classify text: a recurrent neural network (RNN) 
 
 ## Streamlit showcase
 
-Part I of the lab asks for a simple Streamlit interface to test the RNN. The app trains the network, accepts a sentence, and shows **Positive** or **Negative**.
+Part I of the project asks for a simple Streamlit interface to test the RNN. The app trains the network, accepts a sentence, and shows **Positive** or **Negative**.
 
 | Positive result | Negative result |
 | --- | --- |
@@ -43,9 +43,9 @@ Part I of the lab asks for a simple Streamlit interface to test the RNN. The app
 
 ## Purpose and workflow
 
-The lab explores what you gain and lose by building a model from scratch, prompting a pre-trained one, or training with a standard framework.
+The project explores what you gain and lose by building a model from scratch, prompting a pre-trained one, or training with a standard framework.
 
-| Lab part | Requirement | Where it is implemented |
+| Project part | Requirement | Where it is implemented |
 | --- | --- | --- |
 | I | NumPy RNN, one-hot encoding, unknown-word token | [App script](Streamlit_run/Streamlit_run/EnhancedRNNSentimentAnalysis.py) and completed notebook |
 | I | Streamlit interface | [App script](Streamlit_run/Streamlit_run/EnhancedRNNSentimentAnalysis.py) |
@@ -105,20 +105,20 @@ Skip this step if you only want the app. These are the versions used to run the 
 Then register the kernel name stored in the notebook:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ipykernel install --user --name td1-genai-lab --display-name "Python (TD1 Lab)"
+.\.venv\Scripts\python.exe -m ipykernel install --user --name sentiment-project --display-name "Python (Sentiment Project)"
 ```
 
-This replaces any existing kernel with the same name for your user account. Skip it on the original development computer, where the kernel is already registered.
+This replaces any existing kernel with the same name for your user account.
 
 ## Existing development workspace
 
-The original development computer already has a working environment at `%TEMP%\td1-lab-runtime`. It is outside this project and is not included when you copy the folder.
+The original development computer already has a working environment outside this project. It is not included when you copy the folder. Replace the placeholder below with its location.
 
 ```powershell
-& "$env:TEMP\td1-lab-runtime\Scripts\python.exe" -m streamlit run ".\Streamlit_run\Streamlit_run\EnhancedRNNSentimentAnalysis.py" --server.headless true
+& "<environment folder>\Scripts\python.exe" -m streamlit run ".\Streamlit_run\Streamlit_run\EnhancedRNNSentimentAnalysis.py" --server.headless true
 ```
 
-For other commands in this README, replace `.\.venv\Scripts\python.exe` with `& "$env:TEMP\td1-lab-runtime\Scripts\python.exe"`. HTML export also needs the Anaconda templates. Set this first, in the same terminal:
+For other commands in this README, replace `.\.venv\Scripts\python.exe` with `& "<environment folder>\Scripts\python.exe"`. HTML export also needs the Anaconda templates. Set this first, in the same terminal:
 
 ```powershell
 $env:JUPYTER_PATH = "$env:USERPROFILE\anaconda3\share\jupyter"
@@ -178,17 +178,17 @@ Complete [Install the notebook dependencies](#install-the-notebook-dependencies)
 .\.venv\Scripts\python.exe -m notebook "RNN_Transformers_SLM_TF&Keras.ipynb"
 ```
 
-Select the **Python (TD1 Lab)** kernel and choose **Run > Run All Cells**. A full run took under three minutes on the development computer with all data already downloaded. The first run takes longer because of the downloads.
+Select the **Python (Sentiment Project)** kernel and choose **Run > Run All Cells**. A full run took under three minutes on the development computer with all data already downloaded. The first run takes longer because of the downloads.
 
 | Environment variable | Purpose | Default |
 | --- | --- | --- |
-| `TD1_DATA_DIR` | Folder for the dataset archives | `%TEMP%\td1-lab-data` if it exists, otherwise `.cache\td1-lab` in your user folder |
-| `TD1_QWEN_MODEL` | Path to an existing Qwen2-0.5B copy, or a Hugging Face model ID | A `Qwen2-0.5B` folder inside the data folder if present, otherwise `Qwen/Qwen2-0.5B` from Hugging Face |
+| `SENTIMENT_DATA_DIR` | Folder for the dataset archives | `%TEMP%\sentiment-project-data` if it exists, otherwise `.cache\sentiment-project` in your user folder |
+| `SENTIMENT_QWEN_MODEL` | Path to an existing Qwen2-0.5B copy, or a Hugging Face model ID | A `Qwen2-0.5B` folder inside the data folder if present, otherwise `Qwen/Qwen2-0.5B` from Hugging Face |
 
 Set a variable before starting Jupyter, in the same terminal:
 
 ```powershell
-$env:TD1_DATA_DIR = "D:\td1-data"
+$env:SENTIMENT_DATA_DIR = "D:\sentiment-data"
 ```
 
 ## Results
@@ -206,7 +206,7 @@ These accuracies are saved in the completed notebook. A full re-run on the devel
 | Qwen2-0.5B, three sentiments | Same 54 examples | 62.96% |
 | Keras, Stack Overflow tags | 8,000 questions | 83.10% |
 
-Compare models only when they share a test set. The 80-review and 54-example sets are small, so minor differences between models may be chance. The models also differ in training data and in how much of each review they read. In the three-sentiment test, the 18 neutral examples were written for this lab.
+Compare models only when they share a test set. The 80-review and 54-example sets are small, so minor differences between models may be chance. The models also differ in training data and in how much of each review they read. In the three-sentiment test, the 18 neutral examples were written for this project.
 
 ## Example workflows
 
@@ -325,7 +325,7 @@ Both Keras models use text vectorization, an embedding layer, dropout, global av
 | The same sentence gives different labels | This is expected, especially with unknown words. See [limitations](#supported-inputs-and-limitations) |
 | ``Jupyter command `jupyter-nbconvert` not found`` | Use `python -m nbconvert` instead of `python -m jupyter nbconvert` |
 | `No template sub-directory with name 'lab' found` | The environment cannot find Jupyter's export templates. On the original computer, set `JUPYTER_PATH` as shown in [Existing development workspace](#existing-development-workspace) |
-| Jupyter reports a missing `td1-genai-lab` kernel | Run the kernel registration command, or choose another kernel that has the required packages |
+| Jupyter reports a missing `sentiment-project` kernel | Run the kernel registration command, or choose another kernel that has the required packages |
 | A dataset or model download fails | Check access to `ai.stanford.edu`, `storage.googleapis.com`, and `huggingface.co`, then run the cell again |
 
 ## Development and verification
@@ -346,7 +346,7 @@ Check that a running app responds. The expected output is `ok`:
 Run the whole notebook without changing the original. The result is written to your temporary folder:
 
 ```powershell
-.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute "RNN_Transformers_SLM_TF&Keras.ipynb" --output-dir "$env:TEMP" --output TD1_check.ipynb
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute "RNN_Transformers_SLM_TF&Keras.ipynb" --output-dir "$env:TEMP" --output sentiment_check.ipynb
 ```
 
 The notebook contains internal checks that stop execution if shapes, probabilities, or totals are inconsistent.
@@ -364,4 +364,4 @@ The notebook contains internal checks that stop execution if shapes, probabiliti
 - Re-run the full notebook after upgrading packages, then refresh the HTML copy and the results table.
 - Crop terminal output and personal paths out of new screenshots, and store them in `Streamlit_run/Streamlit_run/screenshots/`.
 
-**Sources.** This project began as a lab at ESILV. The RNN is based on the [Neural Network Zoo](https://github.com/CallMeTwitch/Neural-Network-Zoo/blob/main/RecurrentNeuralNetwork.py) project. The Keras part follows the [TensorFlow text classification tutorial](https://www.tensorflow.org/tutorials/keras/text_classification). The final cell of the notebook names course files that are not included here.
+**Sources.** This project began as university coursework. The RNN is based on the [Neural Network Zoo](https://github.com/CallMeTwitch/Neural-Network-Zoo/blob/main/RecurrentNeuralNetwork.py) project. The Keras part follows the [TensorFlow text classification tutorial](https://www.tensorflow.org/tutorials/keras/text_classification). The final cell of the notebook names course files that are not included here.
