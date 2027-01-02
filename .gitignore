@@ -34,3 +34,6 @@ harry-potter-7.txt
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Access token notes
+*token*.txt

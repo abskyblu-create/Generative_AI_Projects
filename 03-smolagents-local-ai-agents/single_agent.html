@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single agent with web search</title><style>
+body{margin:0;background:#f6f7f9;color:#1d2430;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:30px;line-height:1.25;margin:0 0 4px}h2{font-size:21px;margin:36px 0 10px}
+.by{color:#566073;margin:0 0 20px}a{color:#1557b0}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;vertical-align:top;padding:9px 12px;border:1px solid #dce0e7}th{width:190px;background:#eef1f5}
+pre{background:#14171f;color:#e8eaf0;padding:16px;border-radius:6px;overflow-x:auto;font:13px/1.45 Consolas,"Cascadia Mono",monospace;margin:0 0 12px}
+.answer{background:#fff;border:1px solid #2e7d4f;border-radius:6px;padding:6px 20px;overflow-wrap:anywhere}
+code{font-family:Consolas,monospace}
+@media print{pre{white-space:pre-wrap}}
+</style></head><body><main>
+<h1>Single agent with web search</h1><p class="by">Ankit Bhatt, Generative AI project</p><p>One smolagents <code>CodeAgent</code> answers a question by searching the web.</p>
+<h2>Setup</h2><table><tr><th>Framework</th><td>smolagents 1.26.2</td></tr><tr><th>Model</th><td>qwen3:8b, running locally with Ollama (http://localhost:11434/v1)</td></tr><tr><th>Hugging Face token</th><td>Not used</td></tr><tr><th>first agent</th><td>CodeAgent. Tools: DuckDuckGoSearchTool (web_search), FinalAnswerTool (final_answer)</td></tr><tr><th>Recorded</th><td>01 January 2027, 20:23; took 23 seconds</td></tr></table>
+<h2>Question</h2><p>Use web search to find the capital of France.</p>
+<h2>Final answer</h2><div class="answer"><p>Paris</p>
+</div>
+<h2>What the output shows</h2><ol><li>The agent writes Python code that calls <code>web_search</code>.</li><li>It reads the search results.</li><li>It returns the final answer.</li></ol>
+<h2>Notes</h2><ul><li>The search uses <code>DuckDuckGoSearchTool</code>, because <code>WebSearchTool</code> returned no results in testing.</li></ul>
+<h2>Code</h2><pre>def build_first_agent(model: Model) -&gt; CodeAgent:
+    return CodeAgent(model=model, tools=[DuckDuckGoSearchTool()], max_steps=6)</pre><p>Model connection:</p><pre>def build_model() -&gt; InferenceClientModel:
+    &quot;&quot;&quot;Create the local Ollama model used by the agent.&quot;&quot;&quot;
+    return InferenceClientModel(
+        model_id=None,  # the Ollama model name is set in &quot;model&quot; below
+        base_url=&quot;http://localhost:11434/v1&quot;,
+        api_key=&quot;ollama&quot;,  # placeholder, not a real token
+        model=os.getenv(&quot;OLLAMA_MODEL&quot;) or &quot;qwen3:8b&quot;,
+        max_tokens=2048,
+        timeout=600,  # a local model can take longer than the default 120 seconds
+        extra_body={&quot;reasoning_effort&quot;: &quot;none&quot;},  # faster answers
+    )</pre>
+<h2>Full output</h2><p>The complete console output recorded during this run.</p><pre><span style="color: #d4b702; text-decoration-color: #d4b702">┌───────────────────────────────────────────────── </span><span style="color: #d4b702; text-decoration-color: #d4b702; font-weight: bold">New run</span><span style="color: #d4b702; text-decoration-color: #d4b702"> ──────────────────────────────────────────────────┐</span>
+<span style="color: #d4b702; text-decoration-color: #d4b702">│</span>                                                                                                            <span style="color: #d4b702; text-decoration-color: #d4b702">│</span>
+<span style="color: #d4b702; text-decoration-color: #d4b702">│</span> <span style="font-weight: bold">Use web search to find the capital of France.</span>                                                              <span style="color: #d4b702; text-decoration-color: #d4b702">│</span>
+<span style="color: #d4b702; text-decoration-color: #d4b702">│</span>                                                                                                            <span style="color: #d4b702; text-decoration-color: #d4b702">│</span>
+<span style="color: #d4b702; text-decoration-color: #d4b702">└─ InferenceClientModel - None ──────────────────────────────────────────────────────────────────────────────┘</span>
+<span style="color: #d4b702; text-decoration-color: #d4b702">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ </span><span style="color: #c4c5b5; text-decoration-color: #c4c5b5; font-weight: bold">Step </span><span style="color: #c4c5b5; text-decoration-color: #c4c5b5; font-weight: bold">1</span><span style="color: #d4b702; text-decoration-color: #d4b702"> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+ ─ <span style="font-weight: bold">Executing parsed code:</span> ─────────────────────────────────────────────────────────────────────────────────── 
+  <span style="color: #f8f8f2; text-decoration-color: #f8f8f2; background-color: #272822">capital_of_france </span><span style="color: #ff4689; text-decoration-color: #ff4689; background-color: #272822">=</span><span style="color: #f8f8f2; text-decoration-color: #f8f8f2; background-color: #272822"> web_search(query</span><span style="color: #ff4689; text-decoration-color: #ff4689; background-color: #272822">=</span><span style="color: #e6db74; text-decoration-color: #e6db74; background-color: #272822">&quot;capital of France&quot;</span><span style="color: #f8f8f2; text-decoration-color: #f8f8f2; background-color: #272822">)</span><span style="background-color: #272822">                                                 </span>  
+  <span style="color: #a6e22e; text-decoration-color: #a6e22e; background-color: #272822">print</span><span style="color: #f8f8f2; text-decoration-color: #f8f8f2; background-color: #272822">(capital_of_france)</span><span style="background-color: #272822">                                                                                  </span>  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+<span style="font-weight: bold">Execution logs:</span>
+## Search Results
+
+[Capital of France](https://en.wikipedia.org/wiki/Capital_of_France)
+This is a chronological list of capitals of France. The capital of France has been Paris since its liberation 
+in 1944.
+
+[Capital Gains Tax on Works of Art in 
+France](https://grokipedia.com/page/Capital_Gains_Tax_on_Works_of_Art_in_France)
+Capital Gains Tax on Works of Art in France encompasses the fiscal treatment of profits from selling artworks,
+including paintings by deceased artists, classified as &quot;objets précieux&quot; under general rules for movable 
+property without dedicated exemp…
+
+Out: None
+<span style="color: #727272; text-decoration-color: #727272">[Step 1: Duration 17.59 seconds| Input tokens: 2,093 | Output tokens: 44]</span>
+<span style="color: #d4b702; text-decoration-color: #d4b702">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ </span><span style="color: #c4c5b5; text-decoration-color: #c4c5b5; font-weight: bold">Step </span><span style="color: #c4c5b5; text-decoration-color: #c4c5b5; font-weight: bold">2</span><span style="color: #d4b702; text-decoration-color: #d4b702"> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+ ─ <span style="font-weight: bold">Executing parsed code:</span> ─────────────────────────────────────────────────────────────────────────────────── 
+  <span style="color: #f8f8f2; text-decoration-color: #f8f8f2; background-color: #272822">final_answer(</span><span style="color: #e6db74; text-decoration-color: #e6db74; background-color: #272822">&quot;Paris&quot;</span><span style="color: #f8f8f2; text-decoration-color: #f8f8f2; background-color: #272822">)</span><span style="background-color: #272822">                                                                                     </span>  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+<span style="color: #d4b702; text-decoration-color: #d4b702; font-weight: bold">Final answer: Paris</span>
+<span style="color: #727272; text-decoration-color: #727272">[Step 2: Duration 5.51 seconds| Input tokens: 4,439 | Output tokens: 80]</span>
+</pre>
+</main></body></html>
